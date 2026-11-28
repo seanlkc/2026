@@ -1,740 +1,727 @@
 <!DOCTYPE html>
-<html lang="en" class="overflow-x-hidden scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Portfolio — Sean Leung | Creative Director</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sean Leung | Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <style>
         :root {
-            --bg-base: #E2E2E0; 
-            --text-main: #0D0D0D;
-            --text-muted: rgba(13, 13, 13, 0.55);
-            --accent: #F2DC00; 
-            --grid-line: rgba(0, 0, 0, 0.045);
-            --border-hairline: rgba(0, 0, 0, 0.18);
-            --card-bg: rgba(232, 232, 230, 0.75); 
+            --bg-cinema: #0A0A0B;
+            --bg-elevated: #121215;
+            --bg-card: #16161A;
+            --text-primary: #F3F2EE;
+            --text-secondary: rgba(243, 242, 238, 0.64);
+            --text-muted: rgba(243, 242, 238, 0.38);
+            --accent: #F2DC00;
+            --border-subtle: rgba(243, 242, 238, 0.12);
+            --border-strong: rgba(243, 242, 238, 0.28);
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         html, body {
-            overflow-x: hidden !important;
-            width: 100% !important;
-            position: relative;
-            margin: 0; padding: 0;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-base);
-            background-image: 
-                linear-gradient(var(--grid-line) 1px, transparent 1px),
-                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-            background-size: 64px 64px;
-            color: var(--text-main);
+            overflow-x: hidden;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-cinema);
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* 細膩磨砂感 (Film Grain) */
+        /* Subtle cinema film grain overlay */
         .film-grain::after {
             content: "";
             position: fixed;
-            top: -100%; left: -100%; width: 300%; height: 300%;
-            z-index: 9999;
-            opacity: 0.065; 
+            inset: -50%;
+            width: 200%;
+            height: 200%;
+            z-index: 90;
+            opacity: 0.04;
             pointer-events: none;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
-            animation: grain-dance 1.2s steps(2) infinite;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
 
-        @keyframes grain-dance {
-            0% { transform: translate(0, 0); }
-            50% { transform: translate(-3%, -3%); }
-            100% { transform: translate(3%, 3%); }
-        }
-
-        .title-monolith {
-            font-size: clamp(2.6rem, 10.5vw, 8.8rem); 
-            font-weight: 900;
-            line-height: 0.88; 
-            letter-spacing: -0.05em;
-            text-transform: uppercase;
-            color: var(--text-main);
-        }
-
-        .section-header-title {
-            font-size: clamp(2.2rem, 7vw, 5.5rem);
-            font-weight: 900;
-            line-height: 0.9;
-            letter-spacing: -0.04em;
-            text-transform: uppercase;
-        }
-
-        /* 經典亮黃斜體 Highlight */
-        .stroke-text {
-            position: relative;
-            display: inline-block;
-            font-style: italic; 
-            z-index: 1;
-            padding: 0 0.12em;
-        }
-        .stroke-text::before {
-            content: '';
-            position: absolute;
-            background-color: var(--accent);
-            width: 103%;
-            height: 82%;
-            left: -1.5%;
-            top: 0.11em; 
-            z-index: -1;
-            transform: rotate(-1.2deg);
-        }
-
-        /* 導航欄 Glassmorphism */
-        .nav-editorial {
-            background: rgba(226, 226, 224, 0.82);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border-hairline);
-            width: 100%;
-            left: 0;
-        }
-
-        .nav-label {
-            font-size: clamp(9px, 1.5vw, 11px);
-            font-weight: 800; 
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--text-main);
-        }
-
-        .dynamic-padding { padding-left: 1.25rem; padding-right: 1.25rem; }
-        @media (min-width: 768px) { .dynamic-padding { padding-left: 3.5rem; padding-right: 3.5rem; } }
-        @media (min-width: 1280px) { .dynamic-padding { padding-left: 6rem; padding-right: 6rem; } }
-
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(1, 1fr);
-            gap: 2rem;
-            width: 100%;
-        }
-
-        @media (min-width: 768px) {
-            .project-grid {
-                grid-template-columns: repeat(2, 1fr);
-                column-gap: 2.25rem;
-                row-gap: 3rem;
-            }
-        }
-
-        @media (min-width: 1280px) {
-            .project-grid {
-                column-gap: 3rem;
-                row-gap: 3.75rem;
-            }
-        }
-
-        .case-wrapper {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            height: 100%;
-            width: 100%;
-            background-color: var(--card-bg); 
-            border: 1px solid rgba(0, 0, 0, 0.85); 
-            padding: 1.25rem;
-            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.45s ease, box-shadow 0.45s ease;
-        }
-
-        @media (min-width: 1024px) { 
-            .case-wrapper { padding: 1.75rem; } 
-        }
-
-        .case-wrapper:hover {
-            transform: translateY(-4px);
-            background-color: #EAEAE8;
-            box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.12);
-        }
-
-        .img-wrapper {
-            aspect-ratio: 16/9;
-            overflow: hidden;
-            background: #111;
-            width: 100%;
-            border: 1px solid rgba(0, 0, 0, 0.85);
-            margin-bottom: 1.25rem;
-            position: relative;
-        }
-
-        .case-img {
-            width: 100%; height: 100%;
-            object-fit: cover;
-            filter: contrast(1.03); 
-            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .case-wrapper:hover .case-img { transform: scale(1.045); }
-
-        .case-description {
-            color: rgba(0, 0, 0, 0.72);
-            font-weight: 400;
-            line-height: 1.55;
-        }
-
-        .watch-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.4rem;
-            border: 1px solid #000;
-            padding: 8px 20px;
-            font-size: 11px;
-            letter-spacing: 0.15em;
+        /* Editorial display typography */
+        .hero-display {
+            font-size: clamp(2.85rem, 8.8vw, 7.4rem);
             font-weight: 800;
-            text-transform: uppercase;
-            background: transparent; 
-            color: #000;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-        .case-wrapper:hover .watch-btn {
-            background: #000;
-            color: #fff;
+            line-height: 0.9;
+            letter-spacing: -0.045em;
         }
 
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        .section-display {
+            font-size: clamp(2rem, 5vw, 4.1rem);
+            font-weight: 800;
+            line-height: 0.96;
+            letter-spacing: -0.04em;
         }
-        .reveal.active {
+
+        .accent-italic {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-style: italic;
+            font-weight: 400;
+            color: var(--accent);
+            letter-spacing: -0.01em;
+        }
+
+        /* Glass navigation */
+        .nav-cinema {
+            background: rgba(10, 10, 11, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        /* Filter pills */
+        .filter-pill {
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            background: transparent;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .filter-pill:hover {
+            border-color: var(--border-strong);
+            color: var(--text-primary);
+        }
+        .filter-pill.is-active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #0A0A0B;
+            font-weight: 700;
+        }
+
+        /* Cinema project card */
+        .cinema-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.45s ease;
+        }
+        .cinema-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(242, 220, 0, 0.45);
+            box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.85);
+        }
+
+        .media-frame {
+            aspect-ratio: 16 / 9;
+            background: linear-gradient(135deg, #1A1A20 0%, #0E0E11 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .media-img.img-fallback {
+            opacity: 0;
+        }
+
+        .media-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+            filter: brightness(0.94) contrast(1.04);
+        }
+
+        .cinema-card:hover .media-img {
+            transform: scale(1.045);
+            filter: brightness(1) contrast(1.06);
+        }
+
+        .play-pill {
+            opacity: 0;
+            transform: translateY(6px);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .cinema-card:hover .play-pill {
             opacity: 1;
             transform: translateY(0);
         }
 
+        /* Experience row */
         .exp-row {
-            border-bottom: 1px solid var(--border-hairline);
+            border-bottom: 1px solid var(--border-subtle);
             transition: background-color 0.25s ease;
         }
         .exp-row:first-child {
-            border-top: 1px solid var(--border-hairline);
+            border-top: 1px solid var(--border-subtle);
         }
         .exp-row:hover {
-            background-color: rgba(0, 0, 0, 0.03);
+            background-color: rgba(243, 242, 238, 0.03);
         }
 
-        .footer-connect-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-size: clamp(1rem, 2.2vw, 1.5rem);
-            font-weight: 900;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            color: #000;
-            padding: 1.15rem 2.25rem;
-            border: 1.5px solid #000;
-            background-color: var(--card-bg); 
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .footer-connect-btn:hover {
-            background-color: #000;
-            color: #fff;
-            transform: translateY(-3px);
+        /* Modal transitions */
+        .modal-backdrop {
+            background: rgba(6, 6, 8, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
         }
 
-        ::-webkit-scrollbar { width: 5px; }
-        ::-webkit-scrollbar-thumb { background: #000; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0A0A0B; }
+        ::-webkit-scrollbar-thumb { background: rgba(243, 242, 238, 0.24); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
     </style>
 </head>
-<body class="film-grain overflow-x-hidden w-full">
+<body class="film-grain">
 
     <!-- Top Navigation -->
-    <nav class="nav-editorial fixed top-0 w-full z-[100] py-4 md:py-5 dynamic-padding flex justify-between items-center">
-        <div class="flex items-center gap-4">
-            <a href="#" class="nav-label">SEAN LEUNG</a>
+    <nav class="nav-cinema fixed top-0 left-0 w-full z-50">
+        <div class="max-w-7xl mx-auto px-5 md:px-10 h-16 flex items-center justify-between gap-4">
+            <a href="#top" class="flex items-center gap-2.5 shrink-0">
+                <span class="w-2 h-2 rounded-full bg-[#F2DC00] inline-block"></span>
+                <span class="text-xs font-extrabold tracking-[0.22em] uppercase text-[#F3F2EE]">SEAN LEUNG</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#works" class="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#F3F2EE]/70 hover:text-[#F2DC00] transition-colors">Works (13)</a>
+                <a href="#experience" class="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#F3F2EE]/70 hover:text-[#F2DC00] transition-colors">Experience</a>
+                <a href="#contact" class="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#F3F2EE]/70 hover:text-[#F2DC00] transition-colors">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-3 shrink-0">
+                <div id="hkt-clock" class="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F3F2EE]/75 tabular-nums">00:00:00 HKT</div>
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="md:hidden border border-white/15 rounded-md px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[#F3F2EE]">
+                    Menu
+                </button>
+            </div>
         </div>
 
-        <div class="hidden md:flex items-center gap-8">
-            <a href="#projects" class="nav-label hover:opacity-50 transition-opacity">Works (13)</a>
-            <a href="#experience" class="nav-label hover:opacity-50 transition-opacity">Experience</a>
-            <a href="#contact" class="nav-label hover:opacity-50 transition-opacity">Contact</a>
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#0A0A0B]/95 px-5 py-4">
+            <div class="flex flex-col gap-3">
+                <a href="#works" class="mobile-nav-link text-xs font-bold uppercase tracking-[0.2em] text-[#F3F2EE]/80 hover:text-[#F2DC00] py-1">Works (13)</a>
+                <a href="#experience" class="mobile-nav-link text-xs font-bold uppercase tracking-[0.2em] text-[#F3F2EE]/80 hover:text-[#F2DC00] py-1">Experience</a>
+                <a href="#contact" class="mobile-nav-link text-xs font-bold uppercase tracking-[0.2em] text-[#F3F2EE]/80 hover:text-[#F2DC00] py-1">Contact</a>
+            </div>
         </div>
-
-        <div id="hkt-clock" class="nav-label text-right tabular-nums">00:00:00 HKT</div>
     </nav>
 
-    <!-- Section 1: Hero & Statement (經字體平衡優化，徹底消除單字懸掛) -->
-    <header class="pt-32 pb-20 md:pt-44 md:pb-28 dynamic-padding border-b border-black/15">
-        <div class="max-w-7xl mx-auto">
-            <div class="reveal flex flex-col items-center text-center">
-                <div class="mb-6 inline-flex items-center gap-2 border border-black/25 px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.22em]">
-                    <span>Creative Direction</span>
-                    <span class="text-black/30">/</span>
-                    <span>Integrated Copywriting</span>
-                </div>
-
-                <h1 class="title-monolith mb-12 md:mb-16">
-                    WORDS<br>
-                    <span class="stroke-text">THAT WORK.</span><br>
-                    IDEAS<br>
-                    <span class="stroke-text">THAT MOVE.</span>
+    <!-- Section 1: Gallery-Minimal Editorial Hero -->
+    <header id="top" class="pt-32 pb-20 md:pt-44 md:pb-28 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-5 md:px-10">
+            <div class="max-w-5xl">
+                <h1 class="hero-display uppercase text-[#F3F2EE] mb-10 md:mb-12">
+                    WORDS <span class="accent-italic normal-case font-normal">that work.</span><br>
+                    IDEAS <span class="accent-italic normal-case font-normal">that move.</span>
                 </h1>
 
-                <!-- 文字塊：採用 max-w-2xl + text-wrap:balance，行寬對稱無 orphan -->
-                <div class="max-w-2xl mx-auto pt-8 border-t border-black/15">
-                    <p class="text-base md:text-lg font-normal text-black/80 leading-relaxed text-center [text-wrap:balance]">
-                        A <span class="font-bold text-black underline decoration-1 underline-offset-4">Copy-based Creative Director</span> transforming complex brand strategies into resonant human stories and culturally sharp campaigns across Hong Kong &amp; APAC. Blending rigorous strategic thinking with craft-driven emotional truth to create high-impact work that earns genuine cultural talkability and sustained business growth.
+                <div class="pt-8 border-t border-white/15 max-w-2xl">
+                    <p class="text-sm md:text-lg leading-relaxed text-[#F3F2EE]/75 [text-wrap:balance]">
+                        A <span class="text-[#F3F2EE] font-semibold">Copy-based Creative Director</span> transforming complex brand strategies into resonant human stories and culturally sharp campaigns. Blending rigorous strategic thinking with craft-driven emotional truth to create high-impact work that earns genuine cultural talkability and sustained business growth.
                     </p>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Section 2: Selected Works (3 大類別，共 13 個作品) -->
-    <section id="projects" class="py-20 md:py-28 dynamic-padding border-b border-black/15">
-        <div class="max-w-7xl mx-auto">
-            
-            <!-- Section Header Bar -->
-            <div class="reveal flex flex-col md:flex-row justify-between items-start md:items-end mb-16 pb-6 border-b border-black">
-                <div>
-                    <span class="text-[11px] font-extrabold tracking-[0.25em] uppercase text-black/50 block mb-2">Index 01 — Portfolio Archive</span>
-                    <h2 class="section-header-title">
-                        SELECTED <span class="stroke-text">WORKS.</span>
-                    </h2>
-                </div>
-                <p class="text-xs md:text-sm font-semibold uppercase tracking-[0.15em] text-black/60 mt-4 md:mt-0">
-                    13 Featured Campaigns
-                </p>
+    <!-- Section 2: Selected Works (Filterable Cinema Grid) -->
+    <section id="works" class="py-20 md:py-28 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-5 md:px-10">
+
+            <!-- Section Header -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-10 border-b border-white/15">
+                <h2 class="section-display uppercase text-[#F3F2EE]">
+                    SELECTED WORKS
+                </h2>
             </div>
 
-            <!-- CATEGORY 01: Integrated & Thematic (5 Works) -->
-            <div class="mb-24">
-                <div class="reveal flex items-center justify-between border-b border-black/25 pb-3 mb-10">
-                    <div class="flex items-center gap-3">
-                        <span class="bg-black text-white px-2 py-0.5 text-[10px] font-black uppercase tracking-wider">01</span>
-                        <h3 class="text-xs md:text-sm font-black uppercase tracking-[0.2em] text-black">Integrated &amp; Thematic</h3>
-                    </div>
-                    <span class="text-[11px] font-bold tracking-widest text-black/50 uppercase">5 Works</span>
-                </div>
-
-                <div class="project-grid">
-                    <!-- Case 01 -->
-                    <article class="case-wrapper reveal">
-                        <div>
-                            <div class="flex justify-between w-full items-center mb-3">
-                                <span class="text-[10px] md:text-[11px] font-extrabold uppercase tracking-[0.16em] text-black/55">Samsung · Integrated Campaign</span>
-                                <span class="text-[11px] font-black border border-black px-2 py-0.5 tabular-nums">01</span>
-                            </div>
-                            <div class="img-wrapper">
-                                <img src="https://i.imgur.com/1iwUGaS.jpg" alt="Samsung Mirror" loading="lazy" class="case-img">
-                            </div>
-                            <h3 class="text-xl md:text-2xl font-black mb-2.5 uppercase tracking-tight text-left">Unfold An Era</h3>
-                            <p class="case-description text-sm leading-relaxed text-left mb-6">Samsung's largest promotional campaign featuring MIRROR, redefining the brand's presence in the digital age.</p>
-                        </div>
-                        <div class="flex justify-start">
-                            <a href="https://drive.google.com/file/d/1wrZrxTB3UuLahXmldTf51NbAp3IeOChL/view?usp=drive_link" target="_blank" rel="noopener" class="watch-btn">Watch Film <span>↗</span></a>
-                        </div>
-                    </article>
-
-                    <!-- Case 02 -->
-                    <article class="case-wrapper reveal">
-                        <div>
-                            <div class="flex justify-between w-full items-center mb-3">
-                                <span class="text-[10px] md:text-[11px] font-extrabold uppercase tracking-[0.16em] text-black/55">Hang Seng Bank · Thematic Campaign</span>
-                                <span class="text-[11px] font-black border border-black px-2 py-0.5 tabular-nums">02</span>
-                            </div>
-                            <div class="img-wrapper">
-                                <img src="https://i.imgur.com/dBcgRPw.jpg" alt="Hang Seng Sandra Ng" loading="lazy" class="case-img">
-                            </div>
-                            <h3 class="text-xl md:text-2xl font-black mb-2.5 uppercase tracking-tight text-left">The Chief Family Officer</h3>
-                            <p class="case-description text-sm leading-relaxed text-left mb-6">Featuring Sandra Ng and her family, promoting Prestige Family+ services to a wider audience base.</p>
-                        </div>
-                        <div class="flex justify-start">
-                            <a href="https://drive.google.com/file/d/1igfEBW1BElEz6Eu6XIpsZqBPoZQRZrYf/view?usp=drive_link" target="_blank" rel="noopener" class="watch-btn">Watch Film <span>↗</span></a>
-                        </div>
-                    </article>
-
-                    <!-- Case 03 -->
-                    <article class="case-wrapper reveal">
-                        <div>
-                            <div class="flex justify-between w-full items-center mb-3">
-                                <span class="text-[10px] md:text-[11px] font-extrabold uppercase tracking-[0.16em] text-black/55">HSBC · Thematic Campaign</span>
-                                <span class="text-[11px] font-black border border-black px-2 py-0.5 tabular-nums">03</span>
-                            </div>
-                            <div class="img-wrapper">
-                                <img src="https://i.imgur.com/GOqjK7R.jpg" alt="HSBC Premier" loading="lazy" class="case-img">
-                            </div>
-                            <h3 class="text-xl md:text-2xl font-black mb-2.5 uppercase tracking-tight text-left">Premier Excellence</h3>
-                            <p class="case-description text-sm leading-relaxed text-left mb-6">Developing a compelling commercial targeting high-net-worth individuals to drive strategic growth among elite segments.</p>
-                        </div>
-                        <div class="flex justify-start">
-                            <a href="https://drive.google.com/file/d/1ATPOF6SPxRdBiomDT9j3LhJ5OKL1vuIl/view?usp=drive_link" target="_blank" rel="noopener" class="watch-btn">Watch Film <span>↗</span></a>
-                        </div>
-                    </article>
-
-                    <!-- Case 04 -->
-                    <article class="case-wrapper reveal">
-                        <div>
-                            <div class="flex justify-between w-full items-center mb-3">
-                                <span class="text-[10px] md:text-[11px] font-extrabold uppercase tracking-[0.16em] text-black/55">Prudential · Integrated Campaign</span>
-                                <span class="text-[11px] font-black border border-black px-2 py-0.5 tabular-nums">04</span>
-                            </div>
-                            <div class="img-wrapper">
-                                <img src="https://i.imgur.com/VO14CvK.jpg" alt="Prudential" loading="lazy" class="case-img">
-                            </div>
-                            <h3 class="text-xl md:text-2xl font-black mb-2.5 uppercase tracking-tight text-left">A Human Promise</h3>
-                            <p class="case-description text-sm leading-relaxed text-left mb-6">Featuring Terence Lam, distilling the brief into a human promise: "Support when you need it most."</p>
-                        </div>
-                        <div class="flex justify-start">
-                            <a href="https://drive.google.com/file/d/1Vki7-prFtcPOpWru72hMubrfbI8JR8HZ/view?usp=drive_link" target="_blank" rel="noopener" class="watch-btn">Watch Film <span>↗</span></a>
-                        </div>
-                    </article>
-
-                    <!-- Case 05 -->
-                    <article class="case-wrapper reveal">
-                        <div>
-                            <div class="flex justify-between w-full items-center mb-3">
-                                <span class="text-[10px] md:text-[11px] font-extrabold uppercase tracking-[0.16em] text-black/55">MTR · Anniversary Campaign</span>
-                                <span class="text-[11px] font-black border border-black px-2 py-0.5 tabular-nums">05</span>
-                            </div>
-                            <div class="img-wrapper">
-                                <img src="https://i.imgur.com/uhvWN9T.jpg" alt="MTR 45th" loading="lazy" class="case-img">
-                            </div>
-                            <h3 class="text-xl md:text-2xl font-black mb-2.5 uppercase tracking-tight text-left">Brighter Tomorrow</h3>
-                            <p class="case-description text-sm leading-relaxed text-left mb-6">Partnering with YOLICA to refresh MTR's image for its 45th anniversary.</p>
-                        </div>
-                        <div class="flex justify-start">
-                            <a href="https://drive.google.com/file/d/116fc0iNDhanW--aBPbtTBpI0VuRtoYJMb/view?usp=drive_link" target="_blank" rel="noopener" class="watch-btn">Watch Film <span>↗</span></a>
-                        </div>
-                    </article>
-                </div>
+            <!-- Category Filter Bar -->
+            <div class="mb-10">
+                <div id="category-filters" class="flex flex-wrap items-center gap-2"></div>
             </div>
 
-            <!-- CATEGORY 02: Films & Branded Entertainment (4 Works) -->
-            <div class="mb-24">
-                <div class="reveal flex items-center justify-between border-b border-black/25 pb-3 mb-10">
-                    <div class="flex items-center gap-3">
-                        <span class="bg-black text-white px-2 py-0.5 text-[10px] font-black uppercase tracking-wider">02</span>
-                        <h3 class="text-xs md:text-sm font-black uppercase tracking-[0.2em] text-black">Films &amp; Branded Entertainment</h3>
-                    </div>
-                    <span class="text-[11px] font-bold tracking-widest text-black/50 uppercase">4 Works</span>
-                </div>
-
-                <div class="project-grid">
-                    <!-- Case 06 -->
-                    <article class="case-wrapper reveal">
-                        <div>
-                            <div class="flex justify-between w-full items-center mb-3">
-                                <span class="text-[10px] md:text-[11px] font-extrabold uppercase tracking-[0.16em] text-black/55">Samsung · Branded Content</span>
-                                <span class="text-[11px] font-black border border-black px-2 py-0.5 tabular-nums">06</span>
-                            </div>
-                            <div class="img-wrapper">
-                                <img src="https://i.imgur.com/BPLQfTQ.jpg" alt="Samsung Hins" loading="lazy" class="case-img">
-                            </div>
-                            <h3 class="text-xl md:text-2xl font-black mb-2.5 uppercase tracking-tight text-left">Imaging Reimagined</h3>
-                            <p class="case-description text-sm leading-relaxed text-left mb-6">Collaborating with Hins Cheung to create a "Mobile Film", showcasing cutting-edge smartphone imaging as a legitimate creative medium.</p>
-                        </div>
-                        <div class="flex justify-start">
-                            <a href="https://drive.google.com/file/d/1CHRnx4xG5Z7Sx4PxYwTPcjU9JWwtWlXs/view?usp=drive_link" target="_blank" rel="noopener" class="watch-btn">Watch Film <span>↗</span></a>
-                        </div>
-                    </article>
-
-                    <!-- Case 07 -->
-                    <article class="case-wrapper reveal">
-                        <div>
-                            <div class="flex justify-between w-full items-center mb-3">
-                                <span class="text-[10px] md:text-[11px] font-extrabold uppercase tracking-[0.16em] text-black/55">Maxim's · Brand Film</span>
-                                <span class="text-[11px] font-black border border-black px-2 py-0.5 tabular-nums">07</span>
-                            </div>
-                            <div class="img-wrapper">
-                                <img src="https://i.imgur.com/DOc8FB2.jpg" alt="Maxim Mid-Autumn" loading="lazy" class="case-img">
-                            </div>
-                            <h3 class="text-xl md:text-2xl font-black mb-2.5 uppercase tracking-tight text-left">The Longing Heart</h3>
-                            <p class="case-description text-sm leading-relaxed text-left mb-6">An emotional mini-film portraying a daughter's longing for her father, emphasizing the value of family reunions.</p>
-                        </div>
-                        <div class="flex justify-start">
-                            <a href="https://drive.google.com/file/d/1f049ntfiTD1TW44xJoZr5maKTqRSuyli/view?usp=drive_link" target="_blank" rel="noopener" class="watch-btn">Watch Film <span>↗</span></a>
-                        </div>
-                    </article>
-
-                    <!-- Case 08 -->
-                    <article class="case-wrapper reveal">
-                        <div>
-                            <div class="flex justify-between w-full items-center mb-3">
-                                <span class="text-[10px] md:text-[11px] font-extrabold uppercase tracking-[0.16em] text-black/55">Maxim's · Animated Commercial</span>
-                                <span class="text-[11px] font-black border border-black px-2 py-0.5 tabular-nums">08</span>
-                            </div>
-                            <div class="img-wrapper">
-                                <img src="https://i.imgur.com/JZvt5z2.jpg" alt="Maxim CNY" loading="lazy" class="case-img">
-                            </div>
-                            <h3 class="text-xl md:text-2xl font-black mb-2.5 uppercase tracking-tight text-left">Festive Spirit Animated</h3>
-                            <p class="case-description text-sm leading-relaxed text-left mb-6">Collaborated with a Japanese animation studio to create a high-quality CNY ad for Hong Kong.</p>
-                        </div>
-                        <div class="flex justify-start">
-                            <a href="https://drive.google.com/file/d/1XmiX2qTG5LX1cGZol1JRoAXZcrmkx-1m/view?usp=drive_link" target="_blank" rel="noopener" class="watch-btn">Watch Film <span>↗</span></a>
-                        </div>
-                    </article>
-
-                    <!-- Case 09 -->
-                    <article class="case-wrapper reveal">
-                        <div>
-                            <div class="flex justify-between w-full items-center mb-3">
-                                <span class="text-[10px] md:text-[11px] font-extrabold uppercase tracking-[0.16em] text-black/55">TamJai SamGor · Branded Music Video</span>
-                                <span class="text-[11px] font-black border border-black px-2 py-0.5 tabular-nums">09</span>
-                            </div>
-                            <div class="img-wrapper">
-                                <img src="https://i.imgur.com/LP3gGLM.jpg" alt="TamJai SamGor Jeffrey" loading="lazy" class="case-img">
-                            </div>
-                            <h3 class="text-xl md:text-2xl font-black mb-2.5 uppercase tracking-tight text-left">Never Say Never</h3>
-                            <p class="case-description text-sm leading-relaxed text-left mb-6">Collaborating with Jeffrey Ngai to shoot a music video in Japan, injecting fresh international appeal.</p>
-                        </div>
-                        <div class="flex justify-start">
-                            <a href="https://drive.google.com/file/d/1Qwk88B7mV4eJmeQI3UmLj0nftvFEk7fT/view?usp=drive_link" target="_blank" rel="noopener" class="watch-btn">Watch Film <span>↗</span></a>
-                        </div>
-                    </article>
-                </div>
-            </div>
-
-            <!-- CATEGORY 03: Cultural Impact & Activation (4 Works) -->
-            <div>
-                <div class="reveal flex items-center justify-between border-b border-black/25 pb-3 mb-10">
-                    <div class="flex items-center gap-3">
-                        <span class="bg-black text-white px-2 py-0.5 text-[10px] font-black uppercase tracking-wider">03</span>
-                        <h3 class="text-xs md:text-sm font-black uppercase tracking-[0.2em] text-black">Cultural Impact &amp; Activation</h3>
-                    </div>
-                    <span class="text-[11px] font-bold tracking-widest text-black/50 uppercase">4 Works</span>
-                </div>
-
-                <div class="project-grid">
-                    <!-- Case 10 -->
-                    <article class="case-wrapper reveal">
-                        <div>
-                            <div class="flex justify-between w-full items-center mb-3">
-                                <span class="text-[10px] md:text-[11px] font-extrabold uppercase tracking-[0.16em] text-black/55">TamJai SamGor · Anniversary Campaign</span>
-                                <span class="text-[11px] font-black border border-black px-2 py-0.5 tabular-nums">10</span>
-                            </div>
-                            <div class="img-wrapper">
-                                <img src="https://i.imgur.com/gvLFKN8.jpg" alt="TamJai SamGor" loading="lazy" class="case-img">
-                            </div>
-                            <h3 class="text-xl md:text-2xl font-black mb-2.5 uppercase tracking-tight text-left">Keep on Spicing Up</h3>
-                            <p class="case-description text-sm leading-relaxed text-left mb-6">Celebrating a legacy of local flavor and perseverance through a powerful thematic execution.</p>
-                        </div>
-                        <div class="flex justify-start">
-                            <a href="https://drive.google.com/file/d/16N7mWfCL_-3SWcNWwowN7L5NsHasgg23/view?usp=drive_link" target="_blank" rel="noopener" class="watch-btn">Watch Film <span>↗</span></a>
-                        </div>
-                    </article>
-
-                    <!-- Case 11 -->
-                    <article class="case-wrapper reveal">
-                        <div>
-                            <div class="flex justify-between w-full items-center mb-3">
-                                <span class="text-[10px] md:text-[11px] font-extrabold uppercase tracking-[0.16em] text-black/55">Ocean Park · Campaign Film</span>
-                                <span class="text-[11px] font-black border border-black px-2 py-0.5 tabular-nums">11</span>
-                            </div>
-                            <div class="img-wrapper">
-                                <img src="https://i.imgur.com/QiTfKcm.jpg" alt="Ocean Park Halloween" loading="lazy" class="case-img">
-                            </div>
-                            <h3 class="text-xl md:text-2xl font-black mb-2.5 uppercase tracking-tight text-left">Exhilarating Spookiness</h3>
-                            <p class="case-description text-sm leading-relaxed text-left mb-6">Crafting a high-quality video that captures the exhilarating essence of Halloween.</p>
-                        </div>
-                        <div class="flex justify-start">
-                            <a href="https://drive.google.com/file/d/17Ox2akvC1h9QOArMKsZiHtEEeu1WfH-T/view?usp=drive_link" target="_blank" rel="noopener" class="watch-btn">Watch Film <span>↗</span></a>
-                        </div>
-                    </article>
-
-                    <!-- Case 12 -->
-                    <article class="case-wrapper reveal">
-                        <div>
-                            <div class="flex justify-between w-full items-center mb-3">
-                                <span class="text-[10px] md:text-[11px] font-extrabold uppercase tracking-[0.16em] text-black/55">Hang Seng Bank · Social Activation</span>
-                                <span class="text-[11px] font-black border border-black px-2 py-0.5 tabular-nums">12</span>
-                            </div>
-                            <div class="img-wrapper">
-                                <img src="https://i.imgur.com/Xcriccb.jpg" alt="InstaMockExam" loading="lazy" class="case-img">
-                            </div>
-                            <h3 class="text-xl md:text-2xl font-black mb-2.5 uppercase tracking-tight text-left">InstaMockExam</h3>
-                            <p class="case-description text-sm leading-relaxed text-left mb-6">Developing an innovative social media activation that earned my first Kam Fan Gold Award.</p>
-                        </div>
-                        <div class="flex justify-start">
-                            <a href="https://drive.google.com/file/d/1-DHVXuTlGvvQz3biohF2MOX0QQkWR_wO/view?usp=drive_link" target="_blank" rel="noopener" class="watch-btn">Watch Film <span>↗</span></a>
-                        </div>
-                    </article>
-
-                    <!-- Case 13 (INDICAID) -->
-                    <article class="case-wrapper reveal">
-                        <div>
-                            <div class="flex justify-between w-full items-center mb-3">
-                                <span class="text-[10px] md:text-[11px] font-extrabold uppercase tracking-[0.16em] text-black/55">INDICAID · Integrated OOH</span>
-                                <span class="text-[11px] font-black border border-black px-2 py-0.5 tabular-nums">13</span>
-                            </div>
-                            <div class="img-wrapper">
-                                <img src="https://i.imgur.com/BFgL2nF.png" alt="INDICAID Don't Trust, Test" loading="lazy" class="case-img">
-                            </div>
-                            <h3 class="text-xl md:text-2xl font-black mb-2.5 uppercase tracking-tight text-left">DON'T TRUST, TEST</h3>
-                            <p class="case-description text-sm leading-relaxed text-left mb-6">Turning a viral controversy into a provocative public health campaign reframing HPV testing as self-protection.</p>
-                        </div>
-                        <div class="flex justify-start">
-                            <a href="https://www.marketing-interactive.com/indicaid-turns-hpv-controversy-into-call-for-sexual-health-accountability" target="_blank" rel="noopener" class="watch-btn">Read Press <span>↗</span></a>
-                        </div>
-                    </article>
-                </div>
-            </div>
+            <!-- Cinema Grid View -->
+            <div id="works-grid-container" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"></div>
 
         </div>
     </section>
 
-    <!-- Section 3: Work Experience (已移除右側年份標記，並校對為 Index 02) -->
-    <section id="experience" class="py-20 md:py-28 dynamic-padding border-b border-black/15">
-        <div class="max-w-6xl mx-auto">
-            <div class="reveal flex flex-col md:flex-row justify-between items-start md:items-end mb-12 md:mb-16">
-                <div>
-                    <span class="text-[11px] font-extrabold tracking-[0.25em] uppercase text-black/50 block mb-2">Index 02 — Career Track</span>
-                    <h2 class="section-header-title">
-                        WORK <span class="stroke-text">EXPERIENCE.</span>
+    <!-- Section 3: Work Experience -->
+    <section id="experience" class="py-20 md:py-28 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-5 md:px-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-4">
+                    <h2 class="section-display uppercase text-[#F3F2EE]">
+                        WORK<br>EXPERIENCE
                     </h2>
                 </div>
-            </div>
 
-            <div class="w-full">
-                <!-- Job 1: MSL (Current Role) -->
-                <div class="exp-row reveal py-6 md:py-7 px-2 md:px-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-start md:items-center">
-                    <div class="md:col-span-4">
-                        <span class="text-xs md:text-sm font-extrabold tracking-[0.2em] uppercase text-black tabular-nums">Jun 2026 — Present</span>
-                    </div>
-                    <div class="md:col-span-4 text-left">
-                        <span class="text-xl md:text-2xl font-black uppercase tracking-tight text-black">MSL</span>
-                    </div>
-                    <div class="md:col-span-4 flex md:justify-end mt-1 md:mt-0">
-                        <span class="text-xs md:text-sm font-black uppercase tracking-wider bg-black text-white w-32 text-center py-1.5">CD</span>
-                    </div>
-                </div>
-
-                <!-- Job 2: Narrow Door -->
-                <div class="exp-row reveal py-6 md:py-7 px-2 md:px-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-start md:items-center">
-                    <div class="md:col-span-4">
-                        <span class="text-xs md:text-sm font-bold tracking-[0.2em] uppercase text-black/60 tabular-nums">Jan 2026 — Jun 2026</span>
-                    </div>
-                    <div class="md:col-span-4 text-left">
-                        <span class="text-xl md:text-2xl font-black uppercase tracking-tight text-black/85">Narrow Door</span>
-                    </div>
-                    <div class="md:col-span-4 flex md:justify-end mt-1 md:mt-0">
-                        <span class="text-xs md:text-sm font-extrabold uppercase tracking-wider border border-black w-32 text-center py-1">CD</span>
-                    </div>
-                </div>
-
-                <!-- Job 3: Secret Tour -->
-                <div class="exp-row reveal py-6 md:py-7 px-2 md:px-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-start md:items-center">
-                    <div class="md:col-span-4">
-                        <span class="text-xs md:text-sm font-bold tracking-[0.2em] uppercase text-black/60 tabular-nums">Aug 2025 — Dec 2025</span>
-                    </div>
-                    <div class="md:col-span-4 text-left">
-                        <span class="text-xl md:text-2xl font-black uppercase tracking-tight text-black/85">Secret Tour Hong Kong</span>
-                    </div>
-                    <div class="md:col-span-4 flex md:justify-end mt-1 md:mt-0">
-                        <span class="text-xs md:text-sm font-extrabold uppercase tracking-wider border border-black/40 text-black/80 w-32 text-center py-1">Freelance</span>
-                    </div>
-                </div>
-
-                <!-- Job 4: Publicis -->
-                <div class="exp-row reveal py-6 md:py-7 px-2 md:px-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-start md:items-center">
-                    <div class="md:col-span-4">
-                        <span class="text-xs md:text-sm font-bold tracking-[0.2em] uppercase text-black/60 tabular-nums">Jan 2025 — Aug 2025</span>
-                    </div>
-                    <div class="md:col-span-4 text-left">
-                        <span class="text-xl md:text-2xl font-black uppercase tracking-tight text-black/85">Publicis Hong Kong</span>
-                    </div>
-                    <div class="md:col-span-4 flex md:justify-end mt-1 md:mt-0">
-                        <span class="text-xs md:text-sm font-extrabold uppercase tracking-wider border border-black/40 text-black/80 w-32 text-center py-1">Freelance</span>
-                    </div>
-                </div>
-
-                <!-- Job 5: The Bread Digital -->
-                <div class="exp-row reveal py-6 md:py-7 px-2 md:px-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-start md:items-center">
-                    <div class="md:col-span-4">
-                        <span class="text-xs md:text-sm font-bold tracking-[0.2em] uppercase text-black/60 tabular-nums">May 2019 — Dec 2024</span>
-                    </div>
-                    <div class="md:col-span-4 text-left">
-                        <span class="text-xl md:text-2xl font-black uppercase tracking-tight text-black/85">The Bread Digital</span>
-                    </div>
-                    <div class="md:col-span-4 flex md:justify-end mt-1 md:mt-0">
-                        <span class="text-xs md:text-sm font-extrabold uppercase tracking-wider border border-black/40 text-black/80 w-32 text-center py-1">ACD</span>
-                    </div>
-                </div>
-
-                <!-- Job 6: Dentsu McGarryBowen -->
-                <div class="exp-row reveal py-6 md:py-7 px-2 md:px-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-start md:items-center">
-                    <div class="md:col-span-4">
-                        <span class="text-xs md:text-sm font-bold tracking-[0.2em] uppercase text-black/60 tabular-nums">Sep 2017 — May 2019</span>
-                    </div>
-                    <div class="md:col-span-4 text-left">
-                        <span class="text-xl md:text-2xl font-black uppercase tracking-tight text-black/85">Dentsu McGarryBowen</span>
-                    </div>
-                    <div class="md:col-span-4 flex md:justify-end mt-1 md:mt-0">
-                        <span class="text-xs md:text-sm font-extrabold uppercase tracking-wider border border-black/40 text-black/80 w-32 text-center py-1">SCW</span>
-                    </div>
-                </div>
-
-                <!-- Job 7: DDB -->
-                <div class="exp-row reveal py-6 md:py-7 px-2 md:px-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-start md:items-center">
-                    <div class="md:col-span-4">
-                        <span class="text-xs md:text-sm font-bold tracking-[0.2em] uppercase text-black/60 tabular-nums">Feb 2017 — Sep 2017</span>
-                    </div>
-                    <div class="md:col-span-4 text-left">
-                        <span class="text-xl md:text-2xl font-black uppercase tracking-tight text-black/85">DDB Hong Kong</span>
-                    </div>
-                    <div class="md:col-span-4 flex md:justify-end mt-1 md:mt-0">
-                        <span class="text-xs md:text-sm font-extrabold uppercase tracking-wider border border-black/40 text-black/80 w-32 text-center py-1">SCW</span>
-                    </div>
+                <div class="lg:col-span-8">
+                    <div id="experience-list" class="w-full"></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer (校對為 Index 03) -->
-    <footer id="contact" class="py-28 md:py-36 dynamic-padding text-center flex flex-col items-center">
-        <div class="reveal max-w-5xl mx-auto w-full">
-            <span class="text-[11px] font-extrabold tracking-[0.25em] uppercase text-black/50 block mb-5">Index 03 — Initiate Dialogue</span>
-            <h2 class="title-monolith !text-[clamp(2.4rem,8vw,6.5rem)] mb-12 text-black text-pretty">
-                LET'S CRAFT<br><span class="stroke-text">THE NEXT STORY.</span>
-            </h2>
-            <div class="flex flex-col items-center">
-                <a href="https://www.linkedin.com/in/leungsean" target="_blank" rel="noopener" class="footer-connect-btn">
-                    <span>Connect on LinkedIn</span>
-                    <span>↗</span>
-                </a>
+    <!-- Section 4: Footer / Contact -->
+    <footer id="contact" class="py-24 md:py-32">
+        <div class="max-w-7xl mx-auto px-5 md:px-10">
+            <div class="rounded-3xl border border-white/15 bg-gradient-to-br from-[#141418] to-[#0C0C0E] px-6 py-16 md:p-20 text-center">
+                <h2 class="hero-display !text-[clamp(2.3rem,6.8vw,5.6rem)] uppercase text-[#F3F2EE] mb-10">
+                    LET'S CRAFT<br><span class="accent-italic normal-case font-normal">the next story.</span>
+                </h2>
+                <div class="flex justify-center">
+                    <a href="https://www.linkedin.com/in/leungsean" target="_blank" rel="noopener" class="inline-flex items-center gap-3 rounded-full bg-[#F2DC00] text-[#0A0A0B] px-8 py-4 text-xs md:text-sm font-extrabold uppercase tracking-[0.16em] hover:bg-[#fff04d] transition-transform hover:-translate-y-0.5">
+                        <span>Connect on LinkedIn</span>
+                        <span>↗</span>
+                    </a>
+                </div>
             </div>
-            <div class="mt-20 pt-8 border-t border-black/15 flex flex-col sm:flex-row justify-between items-center text-[11px] font-bold uppercase tracking-[0.2em] text-black/50 gap-4">
+
+            <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F3F2EE]/45 gap-3">
                 <span>© 2026 SEAN LEUNG. ALL RIGHTS RESERVED.</span>
                 <span>HONG KONG SAR</span>
             </div>
         </div>
     </footer>
 
+    <!-- Screening Room Case Modal -->
+    <div id="case-modal" class="modal-backdrop fixed inset-0 z-[120] hidden items-center justify-center p-4 md:p-8" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="relative w-full max-w-4xl rounded-2xl border border-white/15 bg-[#121215] overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-5 md:px-7 py-4 border-b border-white/10 shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span id="modal-num" class="text-[11px] font-black px-2 py-0.5 rounded bg-[#F2DC00] text-[#0A0A0B] tabular-nums">01</span>
+                    <span id="modal-category" class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#F3F2EE]/60 truncate">Integrated &amp; Thematic</span>
+                </div>
+                <button id="modal-close-btn" type="button" aria-label="Close modal" class="w-8 h-8 rounded-full border border-white/15 text-[#F3F2EE]/80 hover:border-[#F2DC00] hover:text-[#F2DC00] flex items-center justify-center text-sm transition-colors">✕</button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="overflow-y-auto p-5 md:p-7">
+                <div class="media-frame rounded-xl border border-white/10 mb-6">
+                    <img id="modal-img" src="" alt="" referrerpolicy="no-referrer" class="w-full h-full object-cover">
+                </div>
+
+                <div class="flex flex-col md:flex-row md:items-start justify-between gap-6">
+                    <div class="flex-1">
+                        <span id="modal-meta" class="block text-[11px] font-bold uppercase tracking-[0.2em] text-[#F2DC00] mb-2">Samsung · Integrated Campaign</span>
+                        <h3 id="modal-title" class="text-2xl md:text-3xl font-extrabold uppercase tracking-tight text-[#F3F2EE] mb-3">Unfold An Era</h3>
+                        <p id="modal-desc" class="text-sm md:text-base leading-relaxed text-[#F3F2EE]/75"></p>
+                    </div>
+
+                    <div class="shrink-0 flex flex-col gap-3 md:items-end">
+                        <a id="modal-link" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#F2DC00] text-[#0A0A0B] px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] hover:bg-[#fff04d] transition-colors">
+                            <span id="modal-cta">Watch Film</span>
+                            <span>↗</span>
+                        </a>
+                        <span class="text-[10px] uppercase tracking-[0.18em] text-[#F3F2EE]/40">Opens External Screening Link</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer Navigation -->
+            <div class="flex items-center justify-between px-5 md:px-7 py-3.5 border-t border-white/10 bg-[#0D0D10] shrink-0">
+                <button id="modal-prev-btn" type="button" class="text-xs font-bold uppercase tracking-[0.16em] text-[#F3F2EE]/70 hover:text-[#F2DC00] transition-colors">← Previous Case</button>
+                <span id="modal-position" class="text-[11px] font-semibold text-[#F3F2EE]/45 tabular-nums">1 / 13</span>
+                <button id="modal-next-btn" type="button" class="text-xs font-bold uppercase tracking-[0.16em] text-[#F3F2EE]/70 hover:text-[#F2DC00] transition-colors">Next Case →</button>
+            </div>
+        </div>
+    </div>
+
     <script>
+        const WORKS = [
+            {
+                id: 1,
+                num: "01",
+                client: "Samsung",
+                format: "Integrated Campaign",
+                category: "integrated",
+                categoryLabel: "Integrated & Thematic",
+                title: "Unfold An Era",
+                desc: "Samsung's largest promotional campaign featuring MIRROR, redefining the brand's presence in the digital age.",
+                img: "https://i.imgur.com/1iwUGaS.jpg",
+                url: "https://drive.google.com/file/d/1wrZrxTB3UuLahXmldTf51NbAp3IeOChL/view?usp=drive_link",
+                cta: "Watch Film"
+            },
+            {
+                id: 2,
+                num: "02",
+                client: "Hang Seng Bank",
+                format: "Thematic Campaign",
+                category: "integrated",
+                categoryLabel: "Integrated & Thematic",
+                title: "The Chief Family Officer",
+                desc: "Featuring Sandra Ng and her family, promoting Prestige Family+ services to a wider audience base.",
+                img: "https://i.imgur.com/dBcgRPw.jpg",
+                url: "https://drive.google.com/file/d/1igfEBW1BElEz6Eu6XIpsZqBPoZQRZrYf/view?usp=drive_link",
+                cta: "Watch Film"
+            },
+            {
+                id: 3,
+                num: "03",
+                client: "HSBC",
+                format: "Thematic Campaign",
+                category: "integrated",
+                categoryLabel: "Integrated & Thematic",
+                title: "Premier Excellence",
+                desc: "Developing a compelling commercial targeting high-net-worth individuals to drive strategic growth among elite segments.",
+                img: "https://i.imgur.com/GOqjK7R.jpg",
+                url: "https://drive.google.com/file/d/1ATPOF6SPxRdBiomDT9j3LhJ5OKL1vuIl/view?usp=drive_link",
+                cta: "Watch Film"
+            },
+            {
+                id: 4,
+                num: "04",
+                client: "Prudential",
+                format: "Integrated Campaign",
+                category: "integrated",
+                categoryLabel: "Integrated & Thematic",
+                title: "A Human Promise",
+                desc: 'Featuring Terence Lam, distilling the brief into a human promise: "Support when you need it most."',
+                img: "https://i.imgur.com/VO14CvK.jpg",
+                url: "https://drive.google.com/file/d/1Vki7-prFtcPOpWru72hMubrfbI8JR8HZ/view?usp=drive_link",
+                cta: "Watch Film"
+            },
+            {
+                id: 5,
+                num: "05",
+                client: "MTR",
+                format: "Anniversary Campaign",
+                category: "integrated",
+                categoryLabel: "Integrated & Thematic",
+                title: "Brighter Tomorrow",
+                desc: "Partnering with YOLICA to refresh MTR's image for its 45th anniversary.",
+                img: "https://i.imgur.com/uhvWN9T.jpg",
+                url: "https://drive.google.com/file/d/116fc0iNDhanW--aBPbtTBpI0VuRtoYJMb/view?usp=drive_link",
+                cta: "Watch Film"
+            },
+            {
+                id: 6,
+                num: "06",
+                client: "Samsung",
+                format: "Branded Content",
+                category: "films",
+                categoryLabel: "Films & Branded Entertainment",
+                title: "Imaging Reimagined",
+                desc: 'Collaborating with Hins Cheung to create a "Mobile Film", showcasing cutting-edge smartphone imaging as a legitimate creative medium.',
+                img: "https://i.imgur.com/BPLQfTQ.jpg",
+                url: "https://drive.google.com/file/d/1CHRnx4xG5Z7Sx4PxYwTPcjU9JWwtWlXs/view?usp=drive_link",
+                cta: "Watch Film"
+            },
+            {
+                id: 7,
+                num: "07",
+                client: "Maxim's",
+                format: "Brand Film",
+                category: "films",
+                categoryLabel: "Films & Branded Entertainment",
+                title: "The Longing Heart",
+                desc: "An emotional mini-film portraying a daughter's longing for her father, emphasizing the value of family reunions.",
+                img: "https://i.imgur.com/DOc8FB2.jpg",
+                url: "https://drive.google.com/file/d/1f049ntfiTD1TW44xJoZr5maKTqRSuyli/view?usp=drive_link",
+                cta: "Watch Film"
+            },
+            {
+                id: 8,
+                num: "08",
+                client: "Maxim's",
+                format: "Animated Commercial",
+                category: "films",
+                categoryLabel: "Films & Branded Entertainment",
+                title: "Festive Spirit Animated",
+                desc: "Collaborated with a Japanese animation studio to create a high-quality CNY ad for Hong Kong.",
+                img: "https://i.imgur.com/JZvt5z2.jpg",
+                url: "https://drive.google.com/file/d/1XmiX2qTG5LX1cGZol1JRoAXZcrmkx-1m/view?usp=drive_link",
+                cta: "Watch Film"
+            },
+            {
+                id: 9,
+                num: "09",
+                client: "TamJai SamGor",
+                format: "Branded Music Video",
+                category: "films",
+                categoryLabel: "Films & Branded Entertainment",
+                title: "Never Say Never",
+                desc: "Collaborating with Jeffrey Ngai to shoot a music video in Japan, injecting fresh international appeal.",
+                img: "https://i.imgur.com/LP3gGLM.jpg",
+                url: "https://drive.google.com/file/d/1Qwk88B7mV4eJmeQI3UmLj0nftvFEk7fT/view?usp=drive_link",
+                cta: "Watch Film"
+            },
+            {
+                id: 10,
+                num: "10",
+                client: "TamJai SamGor",
+                format: "Anniversary Campaign",
+                category: "cultural",
+                categoryLabel: "Cultural Impact & Activation",
+                title: "Keep on Spicing Up",
+                desc: "Celebrating a legacy of local flavor and perseverance through a powerful thematic execution.",
+                img: "https://i.imgur.com/gvLFKN8.jpg",
+                url: "https://drive.google.com/file/d/16N7mWfCL_-3SWcNWwowN7L5NsHasgg23/view?usp=drive_link",
+                cta: "Watch Film"
+            },
+            {
+                id: 11,
+                num: "11",
+                client: "Ocean Park",
+                format: "Campaign Film",
+                category: "cultural",
+                categoryLabel: "Cultural Impact & Activation",
+                title: "Exhilarating Spookiness",
+                desc: "Crafting a high-quality video that captures the exhilarating essence of Halloween.",
+                img: "https://i.imgur.com/QiTfKcm.jpg",
+                url: "https://drive.google.com/file/d/17Ox2akvC1h9QOArMKsZiHtEEeu1WfH-T/view?usp=drive_link",
+                cta: "Watch Film"
+            },
+            {
+                id: 12,
+                num: "12",
+                client: "Hang Seng Bank",
+                format: "Social Activation",
+                category: "cultural",
+                categoryLabel: "Cultural Impact & Activation",
+                title: "InstaMockExam",
+                desc: "Developing an innovative social media activation that earned my first Kam Fan Gold Award.",
+                img: "https://i.imgur.com/Xcriccb.jpg",
+                url: "https://drive.google.com/file/d/1-DHVXuTlGvvQz3biohF2MOX0QQkWR_wO/view?usp=drive_link",
+                cta: "Watch Film"
+            },
+            {
+                id: 13,
+                num: "13",
+                client: "INDICAID",
+                format: "Integrated OOH",
+                category: "cultural",
+                categoryLabel: "Cultural Impact & Activation",
+                title: "DON'T TRUST, TEST",
+                desc: "Turning a viral controversy into a provocative public health campaign reframing HPV testing as self-protection.",
+                img: "https://i.imgur.com/BFgL2nF.png",
+                url: "https://www.marketing-interactive.com/indicaid-turns-hpv-controversy-into-call-for-sexual-health-accountability",
+                cta: "Read Press"
+            }
+        ];
+
+        const EXPERIENCE = [
+            { period: "Jun 2026 — Present", agency: "MSL", role: "CD", current: true },
+            { period: "Jan 2026 — Jun 2026", agency: "Narrow Door", role: "CD", current: false },
+            { period: "Aug 2025 — Dec 2025", agency: "Secret Tour Hong Kong", role: "Freelance", current: false },
+            { period: "Jan 2025 — Aug 2025", agency: "Publicis Hong Kong", role: "Freelance", current: false },
+            { period: "May 2019 — Dec 2024", agency: "The Bread Digital", role: "ACD", current: false },
+            { period: "Sep 2017 — May 2019", agency: "Dentsu McGarryBowen", role: "SCW", current: false },
+            { period: "Feb 2017 — Sep 2017", agency: "DDB Hong Kong", role: "SCW", current: false }
+        ];
+
+        const CATEGORIES = [
+            { key: "all", label: "All Works", count: WORKS.length },
+            { key: "integrated", label: "01 Integrated & Thematic", count: WORKS.filter(w => w.category === "integrated").length },
+            { key: "films", label: "02 Films & Branded Entertainment", count: WORKS.filter(w => w.category === "films").length },
+            { key: "cultural", label: "03 Cultural Impact & Activation", count: WORKS.filter(w => w.category === "cultural").length }
+        ];
+
+        const state = {
+            category: "all",
+            modalWorkId: null
+        };
+
+        // Live HKT Clock
         function updateHKT() {
+            const el = document.getElementById("hkt-clock");
+            if (!el) return;
             try {
                 const now = new Date();
-                const hkt = now.toLocaleTimeString('en-GB', { 
-                    timeZone: 'Asia/Hong_Kong', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+                const hkt = now.toLocaleTimeString("en-GB", {
+                    timeZone: "Asia/Hong_Kong",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hour12: false
                 });
-                document.getElementById('hkt-clock').textContent = `${hkt} HKT`;
-            } catch (e) { 
-                document.getElementById('hkt-clock').textContent = new Date().toLocaleTimeString(); 
+                el.textContent = `${hkt} HKT`;
+            } catch (e) {
+                el.textContent = `${new Date().toLocaleTimeString()} HKT`;
             }
         }
-        setInterval(updateHKT, 1000); 
         updateHKT();
+        setInterval(updateHKT, 1000);
 
-        const obs = new IntersectionObserver((entries) => { 
-            entries.forEach(entry => { 
-                if (entry.isIntersecting) entry.target.classList.add('active'); 
-            }); 
-        }, { threshold: 0.08 });
-        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+        // Mobile Nav Toggle
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener("click", () => {
+                mobileMenu.classList.toggle("hidden");
+            });
+            document.querySelectorAll(".mobile-nav-link").forEach(link => {
+                link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+            });
+        }
+
+        function bindImageFallback(img) {
+            if (!img) return;
+            img.classList.remove("img-fallback");
+            img.onerror = () => img.classList.add("img-fallback");
+            img.onload = () => img.classList.remove("img-fallback");
+        }
+
+        // Category Filter Pills
+        function renderCategoryFilters() {
+            const container = document.getElementById("category-filters");
+            container.innerHTML = CATEGORIES.map(cat => `
+                <button type="button" data-cat="${cat.key}"
+                    class="filter-pill rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] ${state.category === cat.key ? "is-active" : ""}">
+                    ${cat.label} <span class="opacity-65 ml-1">(${cat.count})</span>
+                </button>
+            `).join("");
+
+            container.querySelectorAll("button").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    state.category = btn.dataset.cat;
+                    renderCategoryFilters();
+                    renderWorks();
+                });
+            });
+        }
+
+        function getFilteredWorks() {
+            if (state.category === "all") return WORKS;
+            return WORKS.filter(w => w.category === state.category);
+        }
+
+        // Render Works (Cinema Grid)
+        function renderWorks() {
+            const filtered = getFilteredWorks();
+
+            const gridEl = document.getElementById("works-grid-container");
+
+            // Grid Cards (clean artwork without top-left tag)
+            gridEl.innerHTML = filtered.map((work, idx) => {
+                const isLead = state.category === "all" && idx === 0;
+                return `
+                    <article data-open-modal="${work.id}" class="cinema-card rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer ${isLead ? "md:col-span-2" : ""}">
+                        <div>
+                            <div class="media-frame">
+                                <img src="${work.img}" alt="${work.title}" loading="lazy" referrerpolicy="no-referrer" class="media-img">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/15"></div>
+                                <div class="absolute top-3.5 right-3.5">
+                                    <span class="rounded-full bg-black/65 backdrop-blur-md border border-white/15 px-2.5 py-1 text-[10px] font-black text-[#F2DC00] tabular-nums">${work.num}</span>
+                                </div>
+                                <div class="play-pill absolute bottom-3.5 right-3.5 rounded-full bg-[#F2DC00] text-[#0A0A0B] px-3.5 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em]">
+                                    Open Screening ↗
+                                </div>
+                            </div>
+                            <div class="p-5 md:p-6">
+                                <div class="text-[10px] font-bold uppercase tracking-[0.18em] text-[#F2DC00]/90 mb-2">
+                                    ${work.client} · ${work.format}
+                                </div>
+                                <h3 class="text-xl ${isLead ? "md:text-3xl" : "md:text-2xl"} font-extrabold uppercase tracking-tight text-[#F3F2EE] mb-2.5">
+                                    ${work.title}
+                                </h3>
+                                <p class="text-xs md:text-sm leading-relaxed text-[#F3F2EE]/65 ${isLead ? "max-w-2xl" : ""}">
+                                    ${work.desc}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-5 md:px-6 pb-5 md:pb-6 pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+                            <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F3F2EE]/40">${work.categoryLabel}</span>
+                            <a href="${work.url}" target="_blank" rel="noopener" data-stop-modal="true"
+                                class="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#F3F2EE] hover:bg-[#F2DC00] hover:text-[#0A0A0B] hover:border-[#F2DC00] transition-colors">
+                                <span>${work.cta}</span>
+                                <span>↗</span>
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            gridEl.querySelectorAll("img").forEach(bindImageFallback);
+            gridEl.querySelectorAll("[data-open-modal]").forEach(card => {
+                card.addEventListener("click", (e) => {
+                    if (e.target.closest("[data-stop-modal]")) return;
+                    openModal(Number(card.dataset.openModal));
+                });
+            });
+
+        }
+
+        // Render Experience
+        function renderExperience() {
+            const container = document.getElementById("experience-list");
+            container.innerHTML = EXPERIENCE.map(item => `
+                <div class="exp-row py-6 px-3 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-start sm:items-center">
+                    <div class="sm:col-span-4">
+                        <span class="text-xs font-semibold tracking-[0.16em] uppercase tabular-nums ${item.current ? "text-[#F2DC00]" : "text-[#F3F2EE]/50"}">${item.period}</span>
+                    </div>
+                    <div class="sm:col-span-5">
+                        <span class="text-lg md:text-xl font-extrabold uppercase tracking-tight ${item.current ? "text-[#F3F2EE]" : "text-[#F3F2EE]/85"}">${item.agency}</span>
+                    </div>
+                    <div class="sm:col-span-3 flex sm:justify-end">
+                        <span class="inline-block w-28 text-center py-1 rounded-full text-[11px] font-extrabold uppercase tracking-[0.14em] ${item.current ? "bg-[#F2DC00] text-[#0A0A0B]" : "border border-white/20 text-[#F3F2EE]/75"}">
+                            ${item.role}
+                        </span>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // Screening Room Modal
+        const modalEl = document.getElementById("case-modal");
+
+        function openModal(workId) {
+            const filtered = getFilteredWorks();
+            const list = filtered.some(w => w.id === workId) ? filtered : WORKS;
+            const idx = list.findIndex(w => w.id === workId);
+            const work = list[idx >= 0 ? idx : 0];
+            state.modalWorkId = work.id;
+
+            document.getElementById("modal-num").textContent = work.num;
+            document.getElementById("modal-category").textContent = work.categoryLabel;
+            const mImg = document.getElementById("modal-img");
+            bindImageFallback(mImg);
+            mImg.src = work.img;
+            mImg.alt = work.title;
+            document.getElementById("modal-meta").textContent = `${work.client} · ${work.format}`;
+            document.getElementById("modal-title").textContent = work.title;
+            document.getElementById("modal-desc").textContent = work.desc;
+            document.getElementById("modal-link").href = work.url;
+            document.getElementById("modal-cta").textContent = work.cta;
+            document.getElementById("modal-position").textContent = `${(idx >= 0 ? idx : 0) + 1} / ${list.length}`;
+
+            modalEl.classList.remove("hidden");
+            modalEl.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal() {
+            modalEl.classList.add("hidden");
+            modalEl.classList.remove("flex");
+            document.body.style.overflow = "";
+            state.modalWorkId = null;
+        }
+
+        function stepModal(delta) {
+            if (state.modalWorkId === null) return;
+            const filtered = getFilteredWorks();
+            const list = filtered.some(w => w.id === state.modalWorkId) ? filtered : WORKS;
+            const idx = list.findIndex(w => w.id === state.modalWorkId);
+            const nextIdx = (idx + delta + list.length) % list.length;
+            openModal(list[nextIdx].id);
+        }
+
+        document.getElementById("modal-close-btn").addEventListener("click", closeModal);
+        document.getElementById("modal-prev-btn").addEventListener("click", () => stepModal(-1));
+        document.getElementById("modal-next-btn").addEventListener("click", () => stepModal(1));
+        modalEl.addEventListener("click", (e) => {
+            if (e.target === modalEl) closeModal();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (state.modalWorkId === null) return;
+            if (e.key === "Escape") closeModal();
+            if (e.key === "ArrowLeft") stepModal(-1);
+            if (e.key === "ArrowRight") stepModal(1);
+        });
+
+        // Initial Render
+        renderCategoryFilters();
+        renderWorks();
+        renderExperience();
     </script>
 </body>
 </html>
