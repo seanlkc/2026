@@ -134,16 +134,6 @@
             filter: brightness(1) contrast(1.06);
         }
 
-        .play-pill {
-            opacity: 0;
-            transform: translateY(6px);
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .cinema-card:hover .play-pill {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
         /* Experience row */
         .exp-row {
             border-bottom: 1px solid var(--border-subtle);
@@ -154,13 +144,6 @@
         }
         .exp-row:hover {
             background-color: rgba(243, 242, 238, 0.03);
-        }
-
-        /* Modal transitions */
-        .modal-backdrop {
-            background: rgba(6, 6, 8, 0.88);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
         }
 
         ::-webkit-scrollbar { width: 6px; }
@@ -225,7 +208,7 @@
     <section id="works" class="py-20 md:py-28 border-b border-white/10">
         <div class="max-w-7xl mx-auto px-5 md:px-10">
 
-            <!-- Section Header -->
+            <!-- Section Header + Controls -->
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-10 border-b border-white/15">
                 <h2 class="section-display uppercase text-[#F3F2EE]">
                     SELECTED WORKS
@@ -281,50 +264,6 @@
             </div>
         </div>
     </footer>
-
-    <!-- Screening Room Case Modal -->
-    <div id="case-modal" class="modal-backdrop fixed inset-0 z-[120] hidden items-center justify-center p-4 md:p-8" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div class="relative w-full max-w-4xl rounded-2xl border border-white/15 bg-[#121215] overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
-            <!-- Modal Header -->
-            <div class="flex items-center justify-between px-5 md:px-7 py-4 border-b border-white/10 shrink-0">
-                <div class="flex items-center gap-3 min-w-0">
-                    <span id="modal-num" class="text-[11px] font-black px-2 py-0.5 rounded bg-[#F2DC00] text-[#0A0A0B] tabular-nums">01</span>
-                    <span id="modal-category" class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#F3F2EE]/60 truncate">Integrated &amp; Thematic</span>
-                </div>
-                <button id="modal-close-btn" type="button" aria-label="Close modal" class="w-8 h-8 rounded-full border border-white/15 text-[#F3F2EE]/80 hover:border-[#F2DC00] hover:text-[#F2DC00] flex items-center justify-center text-sm transition-colors">✕</button>
-            </div>
-
-            <!-- Modal Body -->
-            <div class="overflow-y-auto p-5 md:p-7">
-                <div class="media-frame rounded-xl border border-white/10 mb-6">
-                    <img id="modal-img" src="" alt="" referrerpolicy="no-referrer" class="w-full h-full object-cover">
-                </div>
-
-                <div class="flex flex-col md:flex-row md:items-start justify-between gap-6">
-                    <div class="flex-1">
-                        <span id="modal-meta" class="block text-[11px] font-bold uppercase tracking-[0.2em] text-[#F2DC00] mb-2">Samsung · Integrated Campaign</span>
-                        <h3 id="modal-title" class="text-2xl md:text-3xl font-extrabold uppercase tracking-tight text-[#F3F2EE] mb-3">Unfold An Era</h3>
-                        <p id="modal-desc" class="text-sm md:text-base leading-relaxed text-[#F3F2EE]/75"></p>
-                    </div>
-
-                    <div class="shrink-0 flex flex-col gap-3 md:items-end">
-                        <a id="modal-link" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#F2DC00] text-[#0A0A0B] px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] hover:bg-[#fff04d] transition-colors">
-                            <span id="modal-cta">Watch Film</span>
-                            <span>↗</span>
-                        </a>
-                        <span class="text-[10px] uppercase tracking-[0.18em] text-[#F3F2EE]/40">Opens External Screening Link</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Modal Footer Navigation -->
-            <div class="flex items-center justify-between px-5 md:px-7 py-3.5 border-t border-white/10 bg-[#0D0D10] shrink-0">
-                <button id="modal-prev-btn" type="button" class="text-xs font-bold uppercase tracking-[0.16em] text-[#F3F2EE]/70 hover:text-[#F2DC00] transition-colors">← Previous Case</button>
-                <span id="modal-position" class="text-[11px] font-semibold text-[#F3F2EE]/45 tabular-nums">1 / 13</span>
-                <button id="modal-next-btn" type="button" class="text-xs font-bold uppercase tracking-[0.16em] text-[#F3F2EE]/70 hover:text-[#F2DC00] transition-colors">Next Case →</button>
-            </div>
-        </div>
-    </div>
 
     <script>
         const WORKS = [
@@ -517,8 +456,7 @@
         ];
 
         const state = {
-            category: "all",
-            modalWorkId: null
+            category: "all"
         };
 
         // Live HKT Clock
@@ -591,20 +529,17 @@
 
             const gridEl = document.getElementById("works-grid-container");
 
-            // Grid Cards (clean artwork without top-left tag)
+            // Grid Cards (direct external Watch Film / Read Press action, no popup modal)
             gridEl.innerHTML = filtered.map((work, idx) => {
                 const isLead = state.category === "all" && idx === 0;
                 return `
-                    <article data-open-modal="${work.id}" class="cinema-card rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer ${isLead ? "md:col-span-2" : ""}">
+                    <article class="cinema-card rounded-2xl overflow-hidden flex flex-col justify-between ${isLead ? "md:col-span-2" : ""}">
                         <div>
                             <div class="media-frame">
                                 <img src="${work.img}" alt="${work.title}" loading="lazy" referrerpolicy="no-referrer" class="media-img">
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/15"></div>
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15"></div>
                                 <div class="absolute top-3.5 right-3.5">
                                     <span class="rounded-full bg-black/65 backdrop-blur-md border border-white/15 px-2.5 py-1 text-[10px] font-black text-[#F2DC00] tabular-nums">${work.num}</span>
-                                </div>
-                                <div class="play-pill absolute bottom-3.5 right-3.5 rounded-full bg-[#F2DC00] text-[#0A0A0B] px-3.5 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em]">
-                                    Open Screening ↗
                                 </div>
                             </div>
                             <div class="p-5 md:p-6">
@@ -619,10 +554,10 @@
                                 </p>
                             </div>
                         </div>
-                        <div class="px-5 md:px-6 pb-5 md:pb-6 pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+                        <div class="px-5 md:px-6 pb-5 md:pb-6 pt-3.5 border-t border-white/10 flex items-center justify-between gap-3">
                             <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F3F2EE]/40">${work.categoryLabel}</span>
-                            <a href="${work.url}" target="_blank" rel="noopener" data-stop-modal="true"
-                                class="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#F3F2EE] hover:bg-[#F2DC00] hover:text-[#0A0A0B] hover:border-[#F2DC00] transition-colors">
+                            <a href="${work.url}" target="_blank" rel="noopener"
+                                class="inline-flex items-center gap-2 rounded-full bg-[#F3F2EE]/10 border border-white/25 px-5 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#F3F2EE] hover:bg-[#F2DC00] hover:text-[#0A0A0B] hover:border-[#F2DC00] transition-colors">
                                 <span>${work.cta}</span>
                                 <span>↗</span>
                             </a>
@@ -632,12 +567,6 @@
             }).join("");
 
             gridEl.querySelectorAll("img").forEach(bindImageFallback);
-            gridEl.querySelectorAll("[data-open-modal]").forEach(card => {
-                card.addEventListener("click", (e) => {
-                    if (e.target.closest("[data-stop-modal]")) return;
-                    openModal(Number(card.dataset.openModal));
-                });
-            });
 
         }
 
@@ -660,63 +589,6 @@
                 </div>
             `).join("");
         }
-
-        // Screening Room Modal
-        const modalEl = document.getElementById("case-modal");
-
-        function openModal(workId) {
-            const filtered = getFilteredWorks();
-            const list = filtered.some(w => w.id === workId) ? filtered : WORKS;
-            const idx = list.findIndex(w => w.id === workId);
-            const work = list[idx >= 0 ? idx : 0];
-            state.modalWorkId = work.id;
-
-            document.getElementById("modal-num").textContent = work.num;
-            document.getElementById("modal-category").textContent = work.categoryLabel;
-            const mImg = document.getElementById("modal-img");
-            bindImageFallback(mImg);
-            mImg.src = work.img;
-            mImg.alt = work.title;
-            document.getElementById("modal-meta").textContent = `${work.client} · ${work.format}`;
-            document.getElementById("modal-title").textContent = work.title;
-            document.getElementById("modal-desc").textContent = work.desc;
-            document.getElementById("modal-link").href = work.url;
-            document.getElementById("modal-cta").textContent = work.cta;
-            document.getElementById("modal-position").textContent = `${(idx >= 0 ? idx : 0) + 1} / ${list.length}`;
-
-            modalEl.classList.remove("hidden");
-            modalEl.classList.add("flex");
-            document.body.style.overflow = "hidden";
-        }
-
-        function closeModal() {
-            modalEl.classList.add("hidden");
-            modalEl.classList.remove("flex");
-            document.body.style.overflow = "";
-            state.modalWorkId = null;
-        }
-
-        function stepModal(delta) {
-            if (state.modalWorkId === null) return;
-            const filtered = getFilteredWorks();
-            const list = filtered.some(w => w.id === state.modalWorkId) ? filtered : WORKS;
-            const idx = list.findIndex(w => w.id === state.modalWorkId);
-            const nextIdx = (idx + delta + list.length) % list.length;
-            openModal(list[nextIdx].id);
-        }
-
-        document.getElementById("modal-close-btn").addEventListener("click", closeModal);
-        document.getElementById("modal-prev-btn").addEventListener("click", () => stepModal(-1));
-        document.getElementById("modal-next-btn").addEventListener("click", () => stepModal(1));
-        modalEl.addEventListener("click", (e) => {
-            if (e.target === modalEl) closeModal();
-        });
-        document.addEventListener("keydown", (e) => {
-            if (state.modalWorkId === null) return;
-            if (e.key === "Escape") closeModal();
-            if (e.key === "ArrowLeft") stepModal(-1);
-            if (e.key === "ArrowRight") stepModal(1);
-        });
 
         // Initial Render
         renderCategoryFilters();
