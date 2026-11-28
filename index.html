@@ -6,7 +6,7 @@
     <title>Sean Leung | Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <style>
         :root {
@@ -146,6 +146,23 @@
             background-color: rgba(243, 242, 238, 0.03);
         }
 
+        /* Press Archive Modal Typography */
+        .press-backdrop {
+            background: rgba(5, 6, 10, 0.86);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .press-serif {
+            font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+        }
+        .press-body p {
+            font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+            font-size: 1.08rem;
+            line-height: 1.78;
+            color: #1E2430;
+            margin-bottom: 1.35rem;
+        }
+
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #0A0A0B; }
         ::-webkit-scrollbar-thumb { background: rgba(243, 242, 238, 0.24); border-radius: 999px; }
@@ -208,7 +225,7 @@
     <section id="works" class="py-20 md:py-28 border-b border-white/10">
         <div class="max-w-7xl mx-auto px-5 md:px-10">
 
-            <!-- Section Header + Controls -->
+            <!-- Section Header -->
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-10 border-b border-white/15">
                 <h2 class="section-display uppercase text-[#F3F2EE]">
                     SELECTED WORKS
@@ -264,6 +281,133 @@
             </div>
         </div>
     </footer>
+
+    <!-- INDICAID Press Archive Reader Modal -->
+    <div id="press-modal" class="press-backdrop fixed inset-0 z-[130] hidden items-center justify-center p-3 sm:p-6 md:p-8" role="dialog" aria-modal="true" aria-labelledby="press-modal-title">
+        <div class="relative w-full max-w-4xl max-h-[92vh] bg-white text-[#1E2430] rounded-2xl overflow-hidden shadow-2xl flex flex-col">
+            <!-- Sticky Reader Top Bar -->
+            <div class="bg-[#0B1736] text-white px-5 md:px-7 py-3 flex items-center justify-between gap-4 shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span class="text-xs md:text-sm font-extrabold tracking-[0.06em] uppercase shrink-0">MARKETING<span class="text-[#7EA6FF]">-</span>INTERACTIVE</span>
+                    <span class="hidden sm:inline text-[10px] uppercase tracking-[0.14em] text-white/60 truncate">Press Archive · 25 June 2026</span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                    <a href="https://www.marketing-interactive.com/indicaid-turns-hpv-controversy-into-call-for-sexual-health-accountability" target="_blank" rel="noopener" class="hidden sm:inline text-[11px] font-semibold text-white/80 hover:text-white underline-offset-4 hover:underline">
+                        Original URL ↗
+                    </a>
+                    <button id="press-close-btn" type="button" aria-label="Close press article" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center text-sm font-bold transition-colors">
+                        ✕
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scrollable Article Body -->
+            <div id="press-scroll-area" class="overflow-y-auto px-5 sm:px-8 md:px-12 py-8 md:py-10">
+                <div class="text-xs font-semibold text-[#1D429B] mb-4 flex items-center gap-2">
+                    <span>Home</span>
+                    <span class="text-[#9AA1AE]">/</span>
+                    <span>News</span>
+                </div>
+
+                <!-- Hero Photo -->
+                <figure class="mb-7">
+                    <img src="./images/indicaid-hero.jpg" alt="INDICAID Don't Trust, Test OOH campaign" class="w-full h-auto block rounded-sm bg-[#F4F5F7]">
+                </figure>
+
+                <!-- 2-Column Editorial Header -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-5 pb-7 mb-7 border-b border-[#E4E7EC] items-start">
+                    <div class="md:col-span-9">
+                        <h2 id="press-modal-title" class="press-serif text-2xl sm:text-3xl md:text-4xl font-bold leading-[1.14] tracking-[-0.015em] text-[#0B1736]">
+                            INDICAID turns HPV controversy into call for sexual health accountability
+                        </h2>
+                    </div>
+                    <div class="md:col-span-3 md:border-l md:border-[#E4E7EC] md:pl-5 flex flex-row md:flex-col gap-6 md:gap-3 text-xs">
+                        <div>
+                            <span class="block font-bold text-[#0B1736] mb-0.5">Published</span>
+                            <span class="text-[#5F6673]">25 June 2026</span>
+                        </div>
+                        <div>
+                            <span class="block font-bold text-[#0B1736] mb-0.5">Author</span>
+                            <span class="font-semibold text-[#1D429B]">Dhanya Vimalan</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Article Paragraphs & OOH Photos -->
+                <article class="press-body max-w-3xl">
+                    <p>
+                        INDICAID has launched a new out-of-home (OOH) campaign in Hong Kong that challenges assumptions around sexual honesty and personal responsibility, as it looks to raise awareness of HPV testing and sexual health management.
+                    </p>
+                    <p>
+                        The campaign, developed by Hong Kong-based biotech company Phase Scientific, comes in the wake of a recent report by local investigative programme Scoop, which alleged that a basketball coach concealed his HPV status from multiple sexual partners. According to the report, four women were infected with the virus, sparking public discussion around sexual health disclosure and accountability.
+                    </p>
+                    <p>
+                        Positioning HPV testing as a form of self-protection, the campaign highlights the limitations of relying solely on partners to disclose their sexual health status. The initiative promotes INDICAID's HPV urine test, a non-invasive screening solution powered by Phase Scientific's proprietary PHASiFY technology.
+                    </p>
+                    <p>
+                        At the centre of the campaign are a series of provocative Chinese-language headlines designed to prompt reflection on trust and transparency in intimate relationships.
+                    </p>
+                    <p>
+                        One execution reads, "I have not had any tests for HPV and STIs. Don't worry!" before key characters are struck through to transform the statement into "I don't have HPV and STIs. Don't worry!" Another features the line, "We've been together for so long, I share everything with you, including HPV," with the phrase "including HPV" crossed out to create a seemingly affectionate declaration.
+                    </p>
+
+                    <figure class="my-7">
+                        <img src="./images/indicaid-ooh-1.jpg" alt="INDICAID MTR station OOH display" class="w-full h-auto block rounded-sm bg-[#F4F5F7]">
+                    </figure>
+
+                    <p>
+                        The creative aims to demonstrate how small omissions can fundamentally alter the truth, particularly in situations where sexual relationships are involved.
+                    </p>
+                    <p>
+                        The campaign is anchored by the tagline "Check your health, love yourself" (驗身自愛), a play on the Chinese phrase "Live a clean life, love yourself" (潔身自愛). The platform is also expected to serve as the foundation for a broader HPV awareness campaign set to launch later this year.
+                    </p>
+                    <p>
+                        According to INDICAID, HPV remains one of the most common sexually transmitted infections, with approximately 80% of sexually active individuals expected to contract the virus at some point in their lives. The company added that around 90% of infected individuals show no symptoms, underscoring the importance of regular screening.
+                    </p>
+
+                    <figure class="my-7">
+                        <img src="./images/indicaid-ooh-2.jpg" alt="INDICAID Admiralty tram shelter takeover" class="w-full h-auto block rounded-sm bg-[#F4F5F7]">
+                    </figure>
+
+                    <p>
+                        The campaign launched on 20 June and will run until 17 July across Hong Kong. Media placements include 12-sheet and four-sheet displays at key MTR stations, tram shelter takeovers in Admiralty, street posters, programmatic digital banners and contextual digital advertisements linked to sex-related news content.
+                    </p>
+                    <p>
+                        "Trust is the cornerstone of any intimate relationship, but even the strongest trust must be backed up by responsible action, which we define as sexual health management. The recent Scoop case is a powerful reminder that trust alone is not enough to safeguard your health — proactive steps must be taken," said Ellen Yau, head of business, consumer healthcare at Phase Scientific International.
+                    </p>
+
+                    <figure class="my-7">
+                        <img src="./images/indicaid-ooh-3.jpg" alt="INDICAID tram stop OOH campaign" class="w-full h-auto block rounded-sm bg-[#F4F5F7]">
+                    </figure>
+
+                    <p>
+                        She added, "We wanted to build the campaign around this key insight, empowering individuals to take charge of their wellbeing through convenient at-home HPV and STI urine tests, and to make regular testing a natural and confident part of their personal healthcare routine."
+                    </p>
+                    <p>
+                        In tandem, Terry Tsang, director of Narrow Door, the agency behind the campaign, said, "Our intention was not to label any group or pass judgement on any lifestyle choices. We simply wanted to drive home the point that expecting a potential sex partner to act in good faith and offer full disclosure of their health status is not a very good self-protection strategy. The promise of sex can be a powerful motive for editing the image you present to others. Naked bodies are not always preceded by the naked truth."
+                    </p>
+
+                    <figure class="my-7">
+                        <img src="./images/indicaid-ooh-4.jpg" alt="INDICAID MTR station platform OOH campaign" class="w-full h-auto block rounded-sm bg-[#F4F5F7]">
+                    </figure>
+
+                    <p>
+                        The campaign comes as brands and healthcare organisations continue to push for greater awareness of HPV prevention and screening across Asia. Last year, pharmaceutical company Merck Sharp &amp; Dohme partnered with IPG Mediabrands Taiwan to launch its "Together we prevent HPV" campaign, aimed at challenging misconceptions that HPV prevention is solely a women's issue.
+                    </p>
+                    <p>
+                        The initiative was informed by research showing that many women wanted their partners to get vaccinated against HPV but were reluctant to raise the topic due to social stigma. The study also found that many women viewed HPV awareness among men as a sign of responsibility, highlighting the growing emphasis on shared accountability in sexual health.
+                    </p>
+                </article>
+
+                <div class="mt-8 pt-6 border-t border-[#E4E7EC] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#5F6673]">
+                    <span>Originally published by Marketing-Interactive on 25 June 2026.</span>
+                    <button id="press-close-footer-btn" type="button" class="font-bold text-[#0B1736] hover:text-[#1D429B] uppercase tracking-[0.14em]">
+                        Close Article ✕
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script>
         const WORKS = [
@@ -434,7 +578,8 @@
                 desc: "Turning a viral controversy into a provocative public health campaign reframing HPV testing as self-protection.",
                 img: "https://i.imgur.com/BFgL2nF.png",
                 url: "https://www.marketing-interactive.com/indicaid-turns-hpv-controversy-into-call-for-sexual-health-accountability",
-                cta: "Read Press"
+                cta: "Read Press",
+                openPressModal: true
             }
         ];
 
@@ -499,6 +644,36 @@
             img.onload = () => img.classList.remove("img-fallback");
         }
 
+        // Press Archive Modal Controls
+        const pressModal = document.getElementById("press-modal");
+        const pressScrollArea = document.getElementById("press-scroll-area");
+
+        function openPressModal() {
+            if (!pressModal) return;
+            if (pressScrollArea) pressScrollArea.scrollTop = 0;
+            pressModal.classList.remove("hidden");
+            pressModal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closePressModal() {
+            if (!pressModal) return;
+            pressModal.classList.add("hidden");
+            pressModal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+
+        document.getElementById("press-close-btn").addEventListener("click", closePressModal);
+        document.getElementById("press-close-footer-btn").addEventListener("click", closePressModal);
+        pressModal.addEventListener("click", (e) => {
+            if (e.target === pressModal) closePressModal();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && !pressModal.classList.contains("hidden")) {
+                closePressModal();
+            }
+        });
+
         // Category Filter Pills
         function renderCategoryFilters() {
             const container = document.getElementById("category-filters");
@@ -526,12 +701,22 @@
         // Render Works (Cinema Grid)
         function renderWorks() {
             const filtered = getFilteredWorks();
-
             const gridEl = document.getElementById("works-grid-container");
 
-            // Grid Cards (direct external Watch Film / Read Press action, no popup modal)
             gridEl.innerHTML = filtered.map((work, idx) => {
                 const isLead = state.category === "all" && idx === 0;
+                const actionButton = work.openPressModal
+                    ? `<button type="button" data-open-press="true"
+                            class="inline-flex items-center gap-2 rounded-full bg-[#F3F2EE]/10 border border-white/25 px-5 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#F3F2EE] hover:bg-[#F2DC00] hover:text-[#0A0A0B] hover:border-[#F2DC00] transition-colors">
+                            <span>${work.cta}</span>
+                            <span>↗</span>
+                       </button>`
+                    : `<a href="${work.url}" target="_blank" rel="noopener"
+                            class="inline-flex items-center gap-2 rounded-full bg-[#F3F2EE]/10 border border-white/25 px-5 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#F3F2EE] hover:bg-[#F2DC00] hover:text-[#0A0A0B] hover:border-[#F2DC00] transition-colors">
+                            <span>${work.cta}</span>
+                            <span>↗</span>
+                       </a>`;
+
                 return `
                     <article class="cinema-card rounded-2xl overflow-hidden flex flex-col justify-between ${isLead ? "md:col-span-2" : ""}">
                         <div>
@@ -555,18 +740,16 @@
                             </div>
                         </div>
                         <div class="px-5 md:px-6 pb-5 md:pb-6 pt-1 flex items-center justify-start">
-                            <a href="${work.url}" target="_blank" rel="noopener"
-                                class="inline-flex items-center gap-2 rounded-full bg-[#F3F2EE]/10 border border-white/25 px-5 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#F3F2EE] hover:bg-[#F2DC00] hover:text-[#0A0A0B] hover:border-[#F2DC00] transition-colors">
-                                <span>${work.cta}</span>
-                                <span>↗</span>
-                            </a>
+                            ${actionButton}
                         </div>
                     </article>
                 `;
             }).join("");
 
             gridEl.querySelectorAll("img").forEach(bindImageFallback);
-
+            gridEl.querySelectorAll("[data-open-press]").forEach(btn => {
+                btn.addEventListener("click", openPressModal);
+            });
         }
 
         // Render Experience
