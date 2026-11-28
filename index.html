@@ -282,6 +282,49 @@
         </div>
     </footer>
 
+    <!-- Video Screening Pop-up Modal -->
+    <div id="video-modal" class="press-backdrop fixed inset-0 z-[130] hidden items-center justify-center p-3 sm:p-6 md:p-8" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+        <div class="relative w-full max-w-5xl bg-[#111114] text-[#F3F2EE] border border-white/15 rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+            <!-- Top Bar -->
+            <div class="px-5 md:px-7 py-3.5 border-b border-white/10 flex items-center justify-between gap-4 shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span id="video-modal-num" class="text-[11px] font-black px-2 py-0.5 rounded bg-[#F2DC00] text-[#0A0A0B] tabular-nums shrink-0">01</span>
+                    <div class="min-w-0">
+                        <span id="video-modal-meta" class="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#F2DC00]/90 truncate">Samsung · Integrated Campaign</span>
+                        <h2 id="video-modal-title" class="text-sm md:text-base font-extrabold uppercase tracking-tight text-[#F3F2EE] truncate">Unfold An Era</h2>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                    <a id="video-modal-fallback" href="#" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-[#F3F2EE]/70 hover:text-[#F2DC00] transition-colors">
+                        <span>Open in Drive</span>
+                        <span>↗</span>
+                    </a>
+                    <button id="video-close-btn" type="button" aria-label="Close video player" class="w-8 h-8 rounded-full border border-white/15 text-[#F3F2EE]/80 hover:border-[#F2DC00] hover:text-[#F2DC00] flex items-center justify-center text-sm font-bold transition-colors">
+                        ✕
+                    </button>
+                </div>
+            </div>
+
+            <!-- 16:9 Embedded Player -->
+            <div class="w-full bg-black aspect-video relative shrink-0">
+                <iframe id="video-iframe" src="" title="Campaign Film Player" class="w-full h-full border-0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            </div>
+
+            <!-- Caption & Controls -->
+            <div class="px-5 md:px-7 py-4 border-t border-white/10 bg-[#0C0C0F] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
+                <p id="video-modal-desc" class="text-xs md:text-sm text-[#F3F2EE]/70 leading-relaxed max-w-2xl"></p>
+                <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+                    <a id="video-modal-fallback-mobile" href="#" target="_blank" rel="noopener" class="sm:hidden text-[11px] font-bold uppercase tracking-[0.14em] text-[#F2DC00]">Open in Drive ↗</a>
+                    <div class="flex items-center gap-3">
+                        <button id="video-prev-btn" type="button" class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#F3F2EE]/70 hover:text-[#F2DC00] transition-colors">← Prev</button>
+                        <span id="video-modal-pos" class="text-[11px] font-semibold text-[#F3F2EE]/40 tabular-nums">1 / 12</span>
+                        <button id="video-next-btn" type="button" class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#F3F2EE]/70 hover:text-[#F2DC00] transition-colors">Next →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- INDICAID Press Archive Reader Modal -->
     <div id="press-modal" class="press-backdrop fixed inset-0 z-[130] hidden items-center justify-center p-3 sm:p-6 md:p-8" role="dialog" aria-modal="true" aria-labelledby="press-modal-title">
         <div class="relative w-full max-w-4xl max-h-[92vh] bg-white text-[#1E2430] rounded-2xl overflow-hidden shadow-2xl flex flex-col">
@@ -420,7 +463,7 @@
                 categoryLabel: "Integrated & Thematic",
                 title: "Unfold An Era",
                 desc: "Samsung's largest promotional campaign featuring MIRROR, redefining the brand's presence in the digital age.",
-                img: "https://i.imgur.com/1iwUGaS.jpg",
+                img: "./images/case-01.jpg",
                 url: "https://drive.google.com/file/d/1wrZrxTB3UuLahXmldTf51NbAp3IeOChL/view?usp=drive_link",
                 cta: "Watch Film"
             },
@@ -433,7 +476,7 @@
                 categoryLabel: "Integrated & Thematic",
                 title: "The Chief Family Officer",
                 desc: "Featuring Sandra Ng and her family, promoting Prestige Family+ services to a wider audience base.",
-                img: "https://i.imgur.com/dBcgRPw.jpg",
+                img: "./images/case-02.jpg",
                 url: "https://drive.google.com/file/d/1igfEBW1BElEz6Eu6XIpsZqBPoZQRZrYf/view?usp=drive_link",
                 cta: "Watch Film"
             },
@@ -446,7 +489,7 @@
                 categoryLabel: "Integrated & Thematic",
                 title: "Premier Excellence",
                 desc: "Developing a compelling commercial targeting high-net-worth individuals to drive strategic growth among elite segments.",
-                img: "https://i.imgur.com/GOqjK7R.jpg",
+                img: "./images/case-03.jpg",
                 url: "https://drive.google.com/file/d/1ATPOF6SPxRdBiomDT9j3LhJ5OKL1vuIl/view?usp=drive_link",
                 cta: "Watch Film"
             },
@@ -459,7 +502,7 @@
                 categoryLabel: "Integrated & Thematic",
                 title: "A Human Promise",
                 desc: 'Featuring Terence Lam, distilling the brief into a human promise: "Support when you need it most."',
-                img: "https://i.imgur.com/VO14CvK.jpg",
+                img: "./images/case-04.jpg",
                 url: "https://drive.google.com/file/d/1Vki7-prFtcPOpWru72hMubrfbI8JR8HZ/view?usp=drive_link",
                 cta: "Watch Film"
             },
@@ -472,7 +515,7 @@
                 categoryLabel: "Integrated & Thematic",
                 title: "Brighter Tomorrow",
                 desc: "Partnering with YOLICA to refresh MTR's image for its 45th anniversary.",
-                img: "https://i.imgur.com/uhvWN9T.jpg",
+                img: "./images/case-05.jpg",
                 url: "https://drive.google.com/file/d/116fc0iNDhanW--aBPbtTBpI0VuRtoYJMb/view?usp=drive_link",
                 cta: "Watch Film"
             },
@@ -485,7 +528,7 @@
                 categoryLabel: "Films & Branded Entertainment",
                 title: "Imaging Reimagined",
                 desc: 'Collaborating with Hins Cheung to create a "Mobile Film", showcasing cutting-edge smartphone imaging as a legitimate creative medium.',
-                img: "https://i.imgur.com/BPLQfTQ.jpg",
+                img: "./images/case-06.jpg",
                 url: "https://drive.google.com/file/d/1CHRnx4xG5Z7Sx4PxYwTPcjU9JWwtWlXs/view?usp=drive_link",
                 cta: "Watch Film"
             },
@@ -498,7 +541,7 @@
                 categoryLabel: "Films & Branded Entertainment",
                 title: "The Longing Heart",
                 desc: "An emotional mini-film portraying a daughter's longing for her father, emphasizing the value of family reunions.",
-                img: "https://i.imgur.com/DOc8FB2.jpg",
+                img: "./images/case-07.jpg",
                 url: "https://drive.google.com/file/d/1f049ntfiTD1TW44xJoZr5maKTqRSuyli/view?usp=drive_link",
                 cta: "Watch Film"
             },
@@ -511,7 +554,7 @@
                 categoryLabel: "Films & Branded Entertainment",
                 title: "Festive Spirit Animated",
                 desc: "Collaborated with a Japanese animation studio to create a high-quality CNY ad for Hong Kong.",
-                img: "https://i.imgur.com/JZvt5z2.jpg",
+                img: "./images/case-08.jpg",
                 url: "https://drive.google.com/file/d/1XmiX2qTG5LX1cGZol1JRoAXZcrmkx-1m/view?usp=drive_link",
                 cta: "Watch Film"
             },
@@ -524,7 +567,7 @@
                 categoryLabel: "Films & Branded Entertainment",
                 title: "Never Say Never",
                 desc: "Collaborating with Jeffrey Ngai to shoot a music video in Japan, injecting fresh international appeal.",
-                img: "https://i.imgur.com/LP3gGLM.jpg",
+                img: "./images/case-09.jpg",
                 url: "https://drive.google.com/file/d/1Qwk88B7mV4eJmeQI3UmLj0nftvFEk7fT/view?usp=drive_link",
                 cta: "Watch Film"
             },
@@ -537,7 +580,7 @@
                 categoryLabel: "Cultural Impact & Activation",
                 title: "Keep on Spicing Up",
                 desc: "Celebrating a legacy of local flavor and perseverance through a powerful thematic execution.",
-                img: "https://i.imgur.com/gvLFKN8.jpg",
+                img: "./images/case-10.jpg",
                 url: "https://drive.google.com/file/d/16N7mWfCL_-3SWcNWwowN7L5NsHasgg23/view?usp=drive_link",
                 cta: "Watch Film"
             },
@@ -550,7 +593,7 @@
                 categoryLabel: "Cultural Impact & Activation",
                 title: "Exhilarating Spookiness",
                 desc: "Crafting a high-quality video that captures the exhilarating essence of Halloween.",
-                img: "https://i.imgur.com/QiTfKcm.jpg",
+                img: "./images/case-11.jpg",
                 url: "https://drive.google.com/file/d/17Ox2akvC1h9QOArMKsZiHtEEeu1WfH-T/view?usp=drive_link",
                 cta: "Watch Film"
             },
@@ -563,7 +606,7 @@
                 categoryLabel: "Cultural Impact & Activation",
                 title: "InstaMockExam",
                 desc: "Developing an innovative social media activation that earned my first Kam Fan Gold Award.",
-                img: "https://i.imgur.com/Xcriccb.jpg",
+                img: "./images/case-12.jpg",
                 url: "https://drive.google.com/file/d/1-DHVXuTlGvvQz3biohF2MOX0QQkWR_wO/view?usp=drive_link",
                 cta: "Watch Film"
             },
@@ -576,7 +619,7 @@
                 categoryLabel: "Cultural Impact & Activation",
                 title: "DON'T TRUST, TEST",
                 desc: "Turning a viral controversy into a provocative public health campaign reframing HPV testing as self-protection.",
-                img: "https://i.imgur.com/BFgL2nF.png",
+                img: "./images/case-13.jpg",
                 url: "https://www.marketing-interactive.com/indicaid-turns-hpv-controversy-into-call-for-sexual-health-accountability",
                 cta: "Read Press",
                 openPressModal: true
@@ -674,6 +717,76 @@
             }
         });
 
+
+        // Video Screening Modal Controls (Google Drive /view -> /preview)
+        const videoModal = document.getElementById("video-modal");
+        const videoIframe = document.getElementById("video-iframe");
+        let activeVideoId = null;
+
+        function toDrivePreviewUrl(url) {
+            const match = url.match(/\/file\/d\/([^/]+)/);
+            if (match && match[1]) {
+                return `https://drive.google.com/file/d/${match[1]}/preview`;
+            }
+            return url;
+        }
+
+        function getVideoList() {
+            const filtered = getFilteredWorks().filter(w => !w.openPressModal);
+            return filtered.length > 0 ? filtered : WORKS.filter(w => !w.openPressModal);
+        }
+
+        function openVideoModal(workId) {
+            const list = getVideoList();
+            const idx = list.findIndex(w => w.id === workId);
+            const work = list[idx >= 0 ? idx : 0];
+            if (!work || !videoModal || !videoIframe) return;
+            activeVideoId = work.id;
+
+            document.getElementById("video-modal-num").textContent = work.num;
+            document.getElementById("video-modal-meta").textContent = `${work.client} · ${work.format}`;
+            document.getElementById("video-modal-title").textContent = work.title;
+            document.getElementById("video-modal-desc").textContent = work.desc;
+            document.getElementById("video-modal-fallback").href = work.url;
+            document.getElementById("video-modal-fallback-mobile").href = work.url;
+            document.getElementById("video-modal-pos").textContent = `${(idx >= 0 ? idx : 0) + 1} / ${list.length}`;
+            videoIframe.src = toDrivePreviewUrl(work.url);
+
+            videoModal.classList.remove("hidden");
+            videoModal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeVideoModal() {
+            if (!videoModal || !videoIframe) return;
+            videoModal.classList.add("hidden");
+            videoModal.classList.remove("flex");
+            videoIframe.src = "";
+            document.body.style.overflow = "";
+            activeVideoId = null;
+        }
+
+        function stepVideoModal(delta) {
+            if (activeVideoId === null) return;
+            const list = getVideoList();
+            const idx = list.findIndex(w => w.id === activeVideoId);
+            const nextIdx = (idx + delta + list.length) % list.length;
+            openVideoModal(list[nextIdx].id);
+        }
+
+        document.getElementById("video-close-btn").addEventListener("click", closeVideoModal);
+        document.getElementById("video-prev-btn").addEventListener("click", () => stepVideoModal(-1));
+        document.getElementById("video-next-btn").addEventListener("click", () => stepVideoModal(1));
+        videoModal.addEventListener("click", (e) => {
+            if (e.target === videoModal) closeVideoModal();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (activeVideoId === null) return;
+            if (e.key === "Escape") closeVideoModal();
+            if (e.key === "ArrowLeft") stepVideoModal(-1);
+            if (e.key === "ArrowRight") stepVideoModal(1);
+        });
+
         // Category Filter Pills
         function renderCategoryFilters() {
             const container = document.getElementById("category-filters");
@@ -711,11 +824,11 @@
                             <span>${work.cta}</span>
                             <span>↗</span>
                        </button>`
-                    : `<a href="${work.url}" target="_blank" rel="noopener"
+                    : `<button type="button" data-open-video="${work.id}"
                             class="inline-flex items-center gap-2 rounded-full bg-[#F3F2EE]/10 border border-white/25 px-5 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#F3F2EE] hover:bg-[#F2DC00] hover:text-[#0A0A0B] hover:border-[#F2DC00] transition-colors">
                             <span>${work.cta}</span>
-                            <span>↗</span>
-                       </a>`;
+                            <span>▶</span>
+                       </button>`;
 
                 return `
                     <article class="cinema-card rounded-2xl overflow-hidden flex flex-col justify-between ${isLead ? "md:col-span-2" : ""}">
@@ -749,6 +862,9 @@
             gridEl.querySelectorAll("img").forEach(bindImageFallback);
             gridEl.querySelectorAll("[data-open-press]").forEach(btn => {
                 btn.addEventListener("click", openPressModal);
+            });
+            gridEl.querySelectorAll("[data-open-video]").forEach(btn => {
+                btn.addEventListener("click", () => openVideoModal(Number(btn.dataset.openVideo)));
             });
         }
 
